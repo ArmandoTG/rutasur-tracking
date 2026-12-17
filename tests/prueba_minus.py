@@ -1,5 +1,5 @@
 def normalizar_codigo_envio(codigo: str) -> str:
-    """Limpia espacios y pasa el código de envío a mayúsculas."""
+    """Limpia espacios y pasa el código de envío a mayúsculassss."""
     return codigo.strip().upper()
 
 
