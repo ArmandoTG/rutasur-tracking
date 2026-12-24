@@ -1,4 +1,6 @@
-"""RutaSur Tracking: API de rastreo de envíos de RutaSur Courier (caso ficticio)."""
+"""RutaSur Tracking: API de rastreo de envíos de RutaSur Courier (caso ficticio).
+
+"""
 
 import json
 import re
@@ -12,6 +14,7 @@ from pydantic import BaseModel
 app = FastAPI(title="RutaSur Tracking")
 
 RUTA_DATOS = Path(__file__).parent / "datos" / "envios.json"
+
 ENVIOS = json.loads(RUTA_DATOS.read_text(encoding="utf-8"))
 
 FORMATO_CODIGO = re.compile(r"(LIM|AQP|TRU)-\d{5}")
@@ -32,11 +35,15 @@ class Evento(BaseModel):
 
 
 @app.get("/health")
+
 def health():
+
     return {"estado": "ok"}
 
+ 
 
 @app.get("/envios/{codigo}")
+
 def consultar_envio(codigo: str):
     codigo = codigo.strip().upper()
     if not FORMATO_CODIGO.fullmatch(codigo):
@@ -52,6 +59,7 @@ def consultar_envio(codigo: str):
 def registrar_evento(codigo: str, evento: Evento):
     codigo = codigo.strip().upper()
     envio = ENVIOS.get(codigo)
+
     if envio is None:
         raise HTTPException(status_code=404, detail=f"No encontramos un envío con el código {codigo}.")
     if evento.estado not in TRANSICIONES[envio["estado"]]:
