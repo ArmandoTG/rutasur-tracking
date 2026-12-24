@@ -22,7 +22,7 @@ TRANSICIONES = {
     "Registrado": {"En almacén"},
     "En almacén": {"En ruta"},
     "En ruta": {"Entregado", "Incidencia"},
-    "Incidencia": {"En almacén"},
+    "Incidencia": {"En almacén","En ruta"},
     "Entregado": set(),
 }
 
